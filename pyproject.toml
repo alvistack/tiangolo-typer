@@ -1,12 +1,11 @@
 [build-system]
-requires = ["pdm-backend"]
-build-backend = "pdm.backend"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "typer"
-license = "MIT"
-license-files = ["LICENSE"]
-dynamic = ["version"]
+license = {text = "MIT"}
+version = "0.30.3"
 description = "Typer, build great CLIs. Easy to code. Based on Python type hints."
 authors = [
     {name = "Sebastián Ramírez", email = "tiangolo@gmail.com"},
@@ -89,16 +88,11 @@ tests = [
     "shellingham >=1.3.0",
 ]
 
-[tool.pdm]
-version = { source = "file", path = "typer/__init__.py" }
-distribution = true
+[tool.setuptools.packages.find]
+include = ["typer*"]
 
-[tool.pdm.build]
-source-includes = [
-    "tests/",
-    "docs_src/",
-    "scripts/",
-]
+[tool.setuptools.package-data]
+typer = ["py.typed"]
 
 [tool.pytest]
 minversion = "9.0"
